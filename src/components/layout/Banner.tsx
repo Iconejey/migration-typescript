@@ -1,13 +1,7 @@
 import { Link } from 'react-router-dom';
 import '../../styles/Banner.css';
 import logo from '../../assets/logo.png';
-
-interface CartItem {
-	id?: string;
-	name?: string;
-	price?: number;
-	amount: number;
-}
+import type { CartItem } from '../../types';
 
 interface BannerProps {
 	cart?: CartItem[];
