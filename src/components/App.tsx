@@ -1,19 +1,19 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import { useCart } from '../hooks/useCart'
-import Banner from './layout/Banner'
-import HomePage from '../pages/HomePage'
-import CartPage from '../pages/CartPage'
-import PlantDetailPage from '../pages/PlantDetailPage'
-import NotFoundPage from '../pages/NotFoundPage'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useCart } from '../hooks/useCart';
+import Banner from './layout/Banner';
+import HomePage from '../pages/HomePage';
+import CartPage from '../pages/CartPage';
+import PlantDetailPage from '../pages/PlantDetailPage';
+import NotFoundPage from '../pages/NotFoundPage';
 
 function App() {
-	const { cart, addToCart, removeFromCart, updateQuantity, clearCart, getTotal, getItemCount } = useCart()
+	const { cart, addToCart, updateQuantity, clearCart } = useCart();
 
 	return (
 		<Router>
 			<div>
 				<Banner cart={cart} />
-				
+
 				<Routes>
 					<Route path="/" element={<HomePage cart={cart} addToCart={addToCart} />} />
 					<Route path="/cart" element={<CartPage cart={cart} clearCart={clearCart} updateQuantity={updateQuantity} />} />
@@ -23,7 +23,7 @@ function App() {
 				</Routes>
 			</div>
 		</Router>
-	)
+	);
 }
 
-export default App
+export default App;
